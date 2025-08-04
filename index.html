@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Sudoku Game - Black Theme</title>
+<style>
+    body {
+      background-color: black;
+      color: white;
+      font-family: monospace;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+
+    .sudoku-container {
+      display: grid;
+      grid-template-columns: repeat(9, 40px);
+      grid-template-rows: repeat(9, 40px);
+      gap: 2px;
+    }
+
+    .cell {
+      width: 40px;
+      height: 40px;
+      text-align: center;
+      font-size: 18px;
+      background-color: #111;
+      color: white;
+      border: 1px solid #333;
+    }
+
+    .cell:focus {
+      outline: none;
+      border: 1px solid white;
+    }
+
+    .fixed {
+      background-color: #222;
+      pointer-events: none;
+    }
+
+    .button-container {
+      position: absolute;
+      top: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+    }
+
+    button {
+      padding: 8px 16px;
+      font-size: 14px;
+      background-color: #222;
+      color: white;
+      border: 1px solid white;
+      cursor: pointer;
+    }
+</style>
+</head>
+<body>
+  <div class="button-container">
+    <button onclick="generateSudoku()">Generate New Game</button>
+  </div>
+  <div class="sudoku-container" id="sudoku"></div>
+
+<script>
+    const sudokuBoard = document.getElementById('sudoku');
+
+    function generateSudoku() {
+      sudokuBoard.innerHTML = '';
+      let puzzle = getSimplePuzzle();
+
+      for (let i = 0; i < 81; i++) {
+        const cell = document.createElement('input');
+        cell.type = 'text';
+        cell.maxLength = 1;
+        cell.classList.add('cell');
+
+        if (puzzle[i] !== 0) {
+          cell.value = puzzle[i];
+          cell.classList.add('fixed');
+        }
+
+        cell.addEventListener('input', () => {
+          if (!/^[1-9]?$/.test(cell.value)) {
+            cell.value = '';
+          }
+        });
+
+        sudokuBoard.appendChild(cell);
+      }
+    }
+
+    function getSimplePuzzle() {
+      // 0 = empty
+      return [
+        5, 3, 0, 0, 7, 0, 0, 0, 0,
+        6, 0, 0, 1, 9, 5, 0, 0, 0,
+        0, 9, 8, 0, 0, 0, 0, 6, 0,
+        8, 0, 0, 0, 6, 0, 0, 0, 3,
+        4, 0, 0, 8, 0, 3, 0, 0, 1,
+        7, 0, 0, 0, 2, 0, 0, 0, 6,
+        0, 6, 0, 0, 0, 0, 2, 8, 0,
+        0, 0, 0, 4, 1, 9, 0, 0, 5,
+        0, 0, 0, 0, 8, 0, 0, 7, 9
+      ];
+    }
+
+    generateSudoku();
+</script>
+</body>
+</html>
